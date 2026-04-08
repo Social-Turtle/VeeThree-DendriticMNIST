@@ -94,10 +94,10 @@ def train(model, images, labels, epochs=5, print_every=500):
             seq2_output += seq2['output']
 
             if global_step % print_every == 0:
-                n_seen = i + 1
-                avg_loss = epoch_loss / n_seen
-                acc = epoch_correct / n_seen * 100
-                local_str = '+'.join(f"{s/n_seen:.0f}" for s in epoch_local)
+                n_seen     = i + 1
+                avg_loss   = epoch_loss / n_seen
+                acc        = epoch_correct / n_seen * 100
+                local_str  = '+'.join(f"{s/n_seen:.0f}" for s in epoch_local)
                 global_str = '+'.join(f"{s/n_seen:.0f}" for s in epoch_global)
                 out_str = f"{epoch_output/n_seen:.0f}"
                 total = (sum(epoch_local) + sum(epoch_global) + epoch_output) / n_seen
